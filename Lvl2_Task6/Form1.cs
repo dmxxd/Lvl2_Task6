@@ -22,7 +22,7 @@ namespace Lvl2_Task6
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            if (currentIndex < 10)
+            if (currentIndex < 10) // проверка лимита
             {
                 if (int.TryParse(txtInput.Text, out int value))
                 {
@@ -32,7 +32,7 @@ namespace Lvl2_Task6
                     txtInput.Clear();
                     txtInput.Focus();
 
-                    if (currentIndex == 10)
+                    if (currentIndex == 10) // если ввели 10 чисел
                     {
                         btnAdd.Enabled = false;
                         txtInput.Enabled = false;
@@ -56,16 +56,17 @@ namespace Lvl2_Task6
         private void CountDuplicates()
         {
             listBoxResult.Items.Clear();
-            bool[] counted = new bool[10]; // для отметки уже подсчитанных чисел
+            bool[] counted = new bool[10]; // массив для отметки уже подсчитанных чисел
 
-            for (int i = 0; i < numbers.Length; i++)
+            for (int i = 0; i < numbers.Length; i++) // проходим по элементам
             {
-                if (!counted[i])
+                if (!counted[i]) // если не подсчитан
                 {
-                    int count = 1;
+                    int count = 1; 
+                    // ищем такие же элементы правее
                     for (int j = i + 1; j < numbers.Length; j++)
                     {
-                        if (numbers[i] == numbers[j])
+                        if (numbers[i] == numbers[j]) // если нашли совпадение
                         {
                             count++;
                             counted[j] = true;
@@ -74,7 +75,7 @@ namespace Lvl2_Task6
 
                     string result = $"Число {numbers[i]} встречается {count} раз(а)";
                     listBoxResult.Items.Add(result);
-                    counted[i] = true;
+                    counted[i] = true; // отмечаем подсчитанный элемент
                 }
             }
         }
@@ -86,9 +87,10 @@ namespace Lvl2_Task6
             currentIndex = 10;
             listBoxNumbers.Items.Clear();
 
+            // заполняем числами от 1 до 10
             for (int i = 0; i < 10; i++)
             {
-                numbers[i] = random.Next(1, 11); // числа от 1 до 10 для наглядности
+                numbers[i] = random.Next(1, 11); 
                 listBoxNumbers.Items.Add($"Элемент {i + 1}: {numbers[i]}");
             }
 
